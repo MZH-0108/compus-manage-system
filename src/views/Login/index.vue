@@ -1,6 +1,10 @@
 <template>
   <div class="login-container">
-    <div class="login-bg"></div>
+    <div class="login-bg">
+      <div class="bg-shape shape-1"></div>
+      <div class="bg-shape shape-2"></div>
+      <div class="bg-shape shape-3"></div>
+    </div>
     <div class="login-box">
       <div class="login-header">
         <div class="logo">
@@ -172,7 +176,7 @@ onMounted(() => {
   height: 100%;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
   
   .login-bg {
     position: absolute;
@@ -180,11 +184,67 @@ onMounted(() => {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20university%20campus%20landscape%20with%20buildings%20and%20green%20trees%20blurred%20background&image_size=landscape_16_9');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.3;
-    filter: blur(8px);
+    overflow: hidden;
+    z-index: 0;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 10%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(99, 102, 241, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 60% 60%, rgba(168, 85, 247, 0.2) 0%, transparent 40%);
+      animation: bgFloat 20s ease-in-out infinite;
+    }
+    
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 15s ease-in-out infinite;
+      
+      &.shape-1 {
+        width: 400px;
+        height: 400px;
+        background: #fff;
+        top: -100px;
+        left: -100px;
+        animation-delay: 0s;
+      }
+      
+      &.shape-2 {
+        width: 300px;
+        height: 300px;
+        background: #fff;
+        bottom: -50px;
+        right: -50px;
+        animation-delay: -5s;
+      }
+      
+      &.shape-3 {
+        width: 200px;
+        height: 200px;
+        background: #fff;
+        top: 50%;
+        right: 10%;
+        animation-delay: -10s;
+      }
+    }
+  }
+  
+  @keyframes bgFloat {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
   }
 }
 
@@ -193,12 +253,37 @@ onMounted(() => {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 450px;
-  padding: 40px;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(10px);
+  width: 520px;
+  min-height: 580px;
+  padding: 50px;
+  background-color: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 10;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #667eea);
+    background-size: 400% 400%;
+    border-radius: 18px;
+    z-index: -1;
+    animation: gradientShift 8s ease infinite;
+  }
+  
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
   
   .login-header {
     text-align: center;

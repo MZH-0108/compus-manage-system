@@ -281,6 +281,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import dayjs from 'dayjs'
 
 const activeTab = ref('search')
 const bookDetailVisible = ref(false)
@@ -308,22 +309,22 @@ const borrowPagination = reactive({
   total: 0
 })
 
-const mockBooks = [
+const mockBooks = ref([
   { id: '1', bookNo: 'TP311.12/123', bookName: '数据结构与算法分析', author: 'Mark Allen Weiss', publisher: '机械工业出版社', publishDate: '2020-01-01', isbn: '978-7-111-55555-5', category: '计算机', totalCopies: 20, availableCopies: 5, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=data%20structures%20and%20algorithm%20analysis%20book%20cover&image_size=square', description: '本书是数据结构与算法分析领域的经典教材，全面系统地介绍了数据结构和算法分析的基本概念、方法和技术。' },
   { id: '2', bookNo: 'TP311.5/456', bookName: '深入理解计算机系统', author: 'Randal E. Bryant', publisher: '机械工业出版社', publishDate: '2019-05-01', isbn: '978-7-111-54444-4', category: '计算机', totalCopies: 15, availableCopies: 0, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=computer%20system%20book%20cover&image_size=square', description: '本书从程序员的视角详细阐述计算机系统的本质概念，包括程序是如何映射到系统上，程序是如何执行的，以及程序的性能如何才能更好。' },
   { id: '3', bookNo: 'I247.5/789', bookName: '活着', author: '余华', publisher: '作家出版社', publishDate: '2012-08-01', isbn: '978-7-5063-3022-2', category: '文学', totalCopies: 30, availableCopies: 12, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20literature%20book%20cover&image_size=square', description: '《活着》是作家余华的代表作之一，讲诉了在大时代背景下，随着内战、三反五反，大跃进，文化大革命等社会变革，徐福贵的人生和家庭不断经受着苦难。' },
   { id: '4', bookNo: 'K109/012', bookName: '万历十五年', author: '黄仁宇', publisher: '中华书局', publishDate: '2014-08-01', isbn: '978-7-101-09553-6', category: '历史', totalCopies: 25, availableCopies: 8, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=history%20book%20cover&image_size=square', description: '万历十五年，亦即公元1587年，在西欧历史上为西班牙舰队全部出动征英的前一年；而在中国，这平平淡淡的一年中，发生了若干为历史学家所易于忽视的事件。' },
-]
+])
 
-const bookList = computed(() => mockBooks)
+const bookList = computed(() => mockBooks.value)
 
-const mockBorrowList = [
+const mockBorrowList = ref([
   { id: '1', bookNo: 'TP311.12/123', bookName: '数据结构与算法分析', author: 'Mark Allen Weiss', borrowDate: '2024-08-01', dueDate: '2024-09-01', returnDate: '', status: '借阅中' },
   { id: '2', bookNo: 'TP311.5/456', bookName: '深入理解计算机系统', author: 'Randal E. Bryant', borrowDate: '2024-07-15', dueDate: '2024-08-15', returnDate: '', status: '已超期' },
   { id: '3', bookNo: 'I247.5/789', bookName: '活着', author: '余华', borrowDate: '2024-06-01', dueDate: '2024-07-01', returnDate: '2024-06-28', status: '已归还' },
-]
+])
 
-const borrowList = computed(() => mockBorrowList)
+const borrowList = computed(() => mockBorrowList.value)
 
 const currentBook = reactive({
   id: '',
@@ -371,7 +372,22 @@ const handleBorrow = (row: any) => {
     cancelButtonText: '取消',
     type: 'info'
   }).then(() => {
-    ElMessage.success('借阅成功')
+    const book = mockBooks.value.find(b => b.id === row.id)
+    if (book && book.availableCopies > 0) {
+      book.availableCopies--
+      const today = dayjs()
+      mockBorrowList.value.unshift({
+        id: String(Date.now()),
+        bookNo: book.bookNo,
+        bookName: book.bookName,
+        author: book.author,
+        borrowDate: today.format('YYYY-MM-DD'),
+        dueDate: today.add(30, 'day').format('YYYY-MM-DD'),
+        returnDate: '',
+        status: '借阅中'
+      })
+      ElMessage.success('借阅成功')
+    }
   }).catch(() => {})
 }
 
@@ -381,7 +397,7 @@ const handleReserve = (row: any) => {
     cancelButtonText: '取消',
     type: 'info'
   }).then(() => {
-    ElMessage.success('预约成功')
+    ElMessage.success('预约成功，请等待通知')
   }).catch(() => {})
 }
 
@@ -391,7 +407,12 @@ const handleRenew = (row: any) => {
     cancelButtonText: '取消',
     type: 'info'
   }).then(() => {
-    ElMessage.success('续借成功')
+    const borrow = mockBorrowList.value.find(b => b.id === row.id)
+    if (borrow) {
+      const dueDate = dayjs(borrow.dueDate)
+      borrow.dueDate = dueDate.add(30, 'day').format('YYYY-MM-DD')
+      ElMessage.success('续借成功，到期日期已延长30天')
+    }
   }).catch(() => {})
 }
 
@@ -401,7 +422,16 @@ const handleReturn = (row: any) => {
     cancelButtonText: '取消',
     type: 'info'
   }).then(() => {
-    ElMessage.success('归还成功')
+    const borrow = mockBorrowList.value.find(b => b.id === row.id)
+    if (borrow) {
+      borrow.status = '已归还'
+      borrow.returnDate = dayjs().format('YYYY-MM-DD')
+      const book = mockBooks.value.find(b => b.bookNo === borrow.bookNo)
+      if (book) {
+        book.availableCopies++
+      }
+      ElMessage.success('归还成功')
+    }
   }).catch(() => {})
 }
 </script>
