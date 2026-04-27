@@ -258,6 +258,7 @@ const handleSave = async () => {
           ElMessage.success('保存成功')
         }
         loading.value = false
+        router.push('/news/list')
       }, 500)
     }
   })
