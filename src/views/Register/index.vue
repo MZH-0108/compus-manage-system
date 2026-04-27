@@ -1,0 +1,492 @@
+<template>
+  <div class="register-container">
+    <div class="login-bg"></div>
+    <div class="register-box">
+      <div class="register-header">
+        <div class="logo">
+          <el-icon :size="40" color="#409EFF"><School /></el-icon>
+        </div>
+        <h2 class="title">用户注册</h2>
+        <p class="subtitle">User Registration</p>
+      </div>
+      
+      <el-steps :active="step" align-center class="register-steps">
+        <el-step title="填写信息" icon="Edit" />
+        <el-step title="验证身份" icon="Lock" />
+        <el-step title="完成注册" icon="CircleCheck" />
+      </el-steps>
+      
+      <div class="step-content">
+        <template v-if="step === 0">
+          <el-form
+            ref="form1Ref"
+            :model="form1"
+            :rules="rules1"
+            class="register-form"
+          >
+            <el-form-item prop="username">
+              <el-input
+                v-model="form1.username"
+                placeholder="请设置用户名"
+                size="large"
+                prefix-icon="User"
+              />
+            </el-form-item>
+            
+            <el-form-item prop="name">
+              <el-input
+                v-model="form1.name"
+                placeholder="请输入真实姓名"
+                size="large"
+                prefix-icon="UserFilled"
+              />
+            </el-form-item>
+            
+            <el-form-item prop="userType">
+              <el-select v-model="form1.userType" placeholder="请选择用户类型" size="large" style="width: 100%;">
+                <el-option label="学生" value="student" />
+                <el-option label="教师" value="teacher" />
+              </el-select>
+            </el-form-item>
+            
+            <el-form-item prop="password">
+              <el-input
+                v-model="form1.password"
+                type="password"
+                placeholder="请设置密码"
+                size="large"
+                prefix-icon="Lock"
+                show-password
+              />
+            </el-form-item>
+            
+            <el-form-item prop="confirmPassword">
+              <el-input
+                v-model="form1.confirmPassword"
+                type="password"
+                placeholder="请确认密码"
+                size="large"
+                prefix-icon="Lock"
+                show-password
+              />
+            </el-form-item>
+            
+            <el-form-item>
+              <el-button
+                type="primary"
+                size="large"
+                :loading="loading"
+                class="next-btn"
+                @click="nextStep1"
+              >
+                下一步
+              </el-button>
+            </el-form-item>
+          </el-form>
+        </template>
+        
+        <template v-if="step === 1">
+          <el-form
+            ref="form2Ref"
+            :model="form2"
+            :rules="rules2"
+            class="register-form"
+          >
+            <el-form-item prop="email">
+              <div class="code-row">
+                <el-input
+                  v-model="form2.email"
+                  placeholder="请输入邮箱"
+                  size="large"
+                  prefix-icon="Message"
+                  style="flex: 1; margin-right: 10px;"
+                />
+                <el-button
+                  :disabled="emailCodeDisabled"
+                  @click="sendEmailCode"
+                >
+                  {{ emailCodeText }}
+                </el-button>
+              </div>
+            </el-form-item>
+            
+            <el-form-item prop="emailCode">
+              <el-input
+                v-model="form2.emailCode"
+                placeholder="请输入邮箱验证码"
+                size="large"
+                prefix-icon="Key"
+              />
+            </el-form-item>
+            
+            <el-form-item prop="phone">
+              <div class="code-row">
+                <el-input
+                  v-model="form2.phone"
+                  placeholder="请输入手机号"
+                  size="large"
+                  prefix-icon="Phone"
+                  style="flex: 1; margin-right: 10px;"
+                />
+                <el-button
+                  :disabled="phoneCodeDisabled"
+                  @click="sendPhoneCode"
+                >
+                  {{ phoneCodeText }}
+                </el-button>
+              </div>
+            </el-form-item>
+            
+            <el-form-item prop="phoneCode">
+              <el-input
+                v-model="form2.phoneCode"
+                placeholder="请输入短信验证码"
+                size="large"
+                prefix-icon="Key"
+              />
+            </el-form-item>
+            
+            <el-form-item>
+              <div class="btn-group">
+                <el-button size="large" @click="prevStep">上一步</el-button>
+                <el-button
+                  type="primary"
+                  size="large"
+                  :loading="loading"
+                  @click="nextStep2"
+                >
+                  下一步
+                </el-button>
+              </div>
+            </el-form-item>
+          </el-form>
+        </template>
+        
+        <template v-if="step === 2">
+          <div class="success-content">
+            <el-result
+              icon="success"
+              title="注册成功！"
+              sub-title="您的账号已成功注册，即将跳转到登录页面..."
+            >
+              <template #extra>
+                <el-button type="primary" @click="goLogin">
+                  立即登录
+                </el-button>
+              </template>
+            </el-result>
+            
+            <div class="user-info">
+              <el-descriptions title="注册信息" :column="1" border>
+                <el-descriptions-item label="用户名">{{ form1.username }}</el-descriptions-item>
+                <el-descriptions-item label="姓名">{{ form1.name }}</el-descriptions-item>
+                <el-descriptions-item label="用户类型">
+                  <el-tag :type="form1.userType === 'student' ? 'success' : 'primary'">
+                    {{ form1.userType === 'student' ? '学生' : '教师' }}
+                  </el-tag>
+                </el-descriptions-item>
+                <el-descriptions-item label="邮箱">{{ form2.email }}</el-descriptions-item>
+                <el-descriptions-item label="手机号">{{ form2.phone }}</el-descriptions-item>
+              </el-descriptions>
+            </div>
+          </div>
+        </template>
+      </div>
+      
+      <div class="register-footer">
+        <router-link to="/login" class="login-link">
+          <el-icon><ArrowLeft /></el-icon>
+          返回登录
+        </router-link>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, computed } from 'vue'
+import { useRouter } from 'vue-router'
+import type { FormInstance, FormRules } from 'element-plus'
+
+const router = useRouter()
+
+const step = ref(0)
+const loading = ref(false)
+
+const form1Ref = ref<FormInstance>()
+const form2Ref = ref<FormInstance>()
+
+const form1 = reactive({
+  username: '',
+  name: '',
+  userType: '',
+  password: '',
+  confirmPassword: ''
+})
+
+const form2 = reactive({
+  email: '',
+  emailCode: '',
+  phone: '',
+  phoneCode: ''
+})
+
+const validatePass2 = (rule: any, value: string, callback: any) => {
+  if (value === '') {
+    callback(new Error('请再次输入密码'))
+  } else if (value !== form1.password) {
+    callback(new Error('两次输入密码不一致!'))
+  } else {
+    callback()
+  }
+}
+
+const rules1: FormRules = {
+  username: [
+    { required: true, message: '请输入用户名', trigger: 'blur' },
+    { min: 3, max: 20, message: '用户名长度为3-20个字符', trigger: 'blur' }
+  ],
+  name: [
+    { required: true, message: '请输入真实姓名', trigger: 'blur' }
+  ],
+  userType: [
+    { required: true, message: '请选择用户类型', trigger: 'change' }
+  ],
+  password: [
+    { required: true, message: '请设置密码', trigger: 'blur' },
+    { min: 6, message: '密码长度不能少于6位', trigger: 'blur' }
+  ],
+  confirmPassword: [
+    { required: true, validator: validatePass2, trigger: 'blur' }
+  ]
+}
+
+const rules2: FormRules = {
+  email: [
+    { required: true, message: '请输入邮箱', trigger: 'blur' },
+    { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }
+  ],
+  emailCode: [
+    { required: true, message: '请输入邮箱验证码', trigger: 'blur' }
+  ],
+  phone: [
+    { required: true, message: '请输入手机号', trigger: 'blur' },
+    { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的手机号', trigger: 'blur' }
+  ],
+  phoneCode: [
+    { required: true, message: '请输入短信验证码', trigger: 'blur' }
+  ]
+}
+
+const emailCodeCountdown = ref(0)
+const phoneCodeCountdown = ref(0)
+
+const emailCodeText = computed(() => {
+  return emailCodeCountdown.value > 0 ? `${emailCodeCountdown.value}s` : '发送验证码'
+})
+
+const phoneCodeText = computed(() => {
+  return phoneCodeCountdown.value > 0 ? `${phoneCodeCountdown.value}s` : '发送验证码'
+})
+
+const emailCodeDisabled = computed(() => emailCodeCountdown.value > 0)
+const phoneCodeDisabled = computed(() => phoneCodeCountdown.value > 0)
+
+const sendEmailCode = () => {
+  if (!form2.email) {
+    ElMessage.warning('请先输入邮箱')
+    return
+  }
+  ElMessage.success('验证码已发送至邮箱：' + form2.email)
+  emailCodeCountdown.value = 60
+  const timer = setInterval(() => {
+    if (emailCodeCountdown.value > 0) {
+      emailCodeCountdown.value--
+    } else {
+      clearInterval(timer)
+    }
+  }, 1000)
+}
+
+const sendPhoneCode = () => {
+  if (!form2.phone) {
+    ElMessage.warning('请先输入手机号')
+    return
+  }
+  ElMessage.success('验证码已发送至手机：' + form2.phone)
+  phoneCodeCountdown.value = 60
+  const timer = setInterval(() => {
+    if (phoneCodeCountdown.value > 0) {
+      phoneCodeCountdown.value--
+    } else {
+      clearInterval(timer)
+    }
+  }, 1000)
+}
+
+const nextStep1 = async () => {
+  if (!form1Ref.value) return
+  await form1Ref.value.validate((valid) => {
+    if (valid) {
+      loading.value = true
+      setTimeout(() => {
+        step.value = 1
+        loading.value = false
+        ElMessage.success('信息验证通过')
+      }, 800)
+    }
+  })
+}
+
+const nextStep2 = async () => {
+  if (!form2Ref.value) return
+  await form2Ref.value.validate((valid) => {
+    if (valid) {
+      if (form2.emailCode !== '1234' || form2.phoneCode !== '1234') {
+        ElMessage.warning('验证码错误，请输入 1234 进行测试')
+        return
+      }
+      loading.value = true
+      setTimeout(() => {
+        step.value = 2
+        loading.value = false
+        ElMessage.success('注册成功！')
+      }, 1000)
+    }
+  })
+}
+
+const prevStep = () => {
+  step.value--
+}
+
+const goLogin = () => {
+  router.push('/login')
+}
+</script>
+
+<style scoped lang="scss">
+.register-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  .login-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20university%20campus%20landscape%20with%20buildings%20and%20green%20trees%20blurred%20background&image_size=landscape_16_9');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    filter: blur(8px);
+  }
+}
+
+.register-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px 40px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  
+  .register-header {
+    text-align: center;
+    margin-bottom: 20px;
+    
+    .logo {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      :deep(svg) {
+        color: #fff !important;
+      }
+    }
+    
+    .title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin: 0 0 5px;
+    }
+    
+    .subtitle {
+      font-size: 12px;
+      color: #999;
+      margin: 0;
+    }
+  }
+  
+  .register-steps {
+    margin-bottom: 25px;
+  }
+  
+  .step-content {
+    min-height: 300px;
+    
+    .register-form {
+      .code-row {
+        display: flex;
+        align-items: center;
+        
+        .el-button {
+          white-space: nowrap;
+        }
+      }
+      
+      .btn-group {
+        display: flex;
+        justify-content: space-between;
+        
+        .el-button {
+          flex: 1;
+          margin: 0 5px;
+        }
+      }
+      
+      .next-btn {
+        width: 100%;
+      }
+    }
+    
+    .success-content {
+      .user-info {
+        margin-top: 20px;
+      }
+    }
+  }
+  
+  .register-footer {
+    text-align: center;
+    margin-top: 20px;
+    
+    .login-link {
+      color: #409EFF;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+</style>
