@@ -140,6 +140,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useNewsStore } from '@/store'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules, UploadFile, UploadProps } from 'element-plus'
 import dayjs from 'dayjs'
 

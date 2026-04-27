@@ -279,6 +279,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useTeacherStore } from '@/store'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import type { Teacher, FormInstance, FormRules } from 'element-plus'
 
 const teacherStore = useTeacherStore()

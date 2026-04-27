@@ -280,6 +280,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const activeTab = ref('search')
 const bookDetailVisible = ref(false)

@@ -187,6 +187,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { useFeedbackStore } from '@/store'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import type { Feedback, FormInstance, FormRules } from '@/types'
 
 const feedbackStore = useFeedbackStore()
