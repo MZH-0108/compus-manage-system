@@ -362,7 +362,7 @@ const goLogin = () => {
   height: 100%;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3a7ab5 100%);
   
   .login-bg {
     position: absolute;
@@ -381,56 +381,55 @@ const goLogin = () => {
       width: 200%;
       height: 200%;
       background: 
-        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-        radial-gradient(circle at 80% 10%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
-        radial-gradient(circle at 40% 40%, rgba(99, 102, 241, 0.2) 0%, transparent 40%),
-        radial-gradient(circle at 60% 60%, rgba(168, 85, 247, 0.2) 0%, transparent 40%);
-      animation: bgFloat 20s ease-in-out infinite;
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+      animation: bgFloat 30s ease-in-out infinite;
     }
     
     .bg-shape {
       position: absolute;
       border-radius: 50%;
-      opacity: 0.1;
-      animation: float 15s ease-in-out infinite;
+      opacity: 0.05;
+      animation: float 20s ease-in-out infinite;
       
       &.shape-1 {
-        width: 400px;
-        height: 400px;
+        width: 500px;
+        height: 500px;
         background: #fff;
-        top: -100px;
-        left: -100px;
+        top: -200px;
+        left: -150px;
         animation-delay: 0s;
       }
       
       &.shape-2 {
-        width: 300px;
-        height: 300px;
+        width: 400px;
+        height: 400px;
         background: #fff;
-        bottom: -50px;
-        right: -50px;
-        animation-delay: -5s;
+        bottom: -100px;
+        right: -100px;
+        animation-delay: -8s;
       }
       
       &.shape-3 {
-        width: 200px;
-        height: 200px;
+        width: 300px;
+        height: 300px;
         background: #fff;
-        top: 50%;
-        right: 10%;
-        animation-delay: -10s;
+        top: 30%;
+        right: 15%;
+        animation-delay: -15s;
       }
     }
   }
   
   @keyframes bgFloat {
     0%, 100% { transform: rotate(0deg) scale(1); }
-    50% { transform: rotate(180deg) scale(1.1); }
+    50% { transform: rotate(180deg) scale(1.05); }
   }
   
   @keyframes float {
     0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-30px) rotate(180deg); }
+    50% { transform: translateY(-40px) rotate(180deg); }
   }
 }
 
@@ -443,27 +442,26 @@ const goLogin = () => {
   max-height: 90vh;
   overflow-y: auto;
   padding: 40px 50px;
-  background-color: rgba(255, 255, 255, 0.98);
+  background-color: #fff;
   border-radius: 16px;
   box-shadow: 
     0 25px 50px -12px rgba(0, 0, 0, 0.25),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
+    0 0 0 1px rgba(0, 0, 0, 0.05);
   position: relative;
   z-index: 10;
   
   &::before {
     content: '';
     position: absolute;
-    top: -3px;
-    left: -3px;
-    right: -3px;
-    bottom: -3px;
-    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #667eea);
-    background-size: 400% 400%;
-    border-radius: 18px;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #2d5a87, #3a7ab5, #2d5a87);
+    background-size: 200% 200%;
+    border-radius: 17px;
     z-index: -1;
-    animation: gradientShift 8s ease infinite;
+    animation: gradientShift 15s ease infinite;
   }
   
   @keyframes gradientShift {
@@ -480,11 +478,12 @@ const goLogin = () => {
       width: 60px;
       height: 60px;
       margin: 0 auto 10px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
       
       :deep(svg) {
         color: #fff !important;
@@ -507,6 +506,51 @@ const goLogin = () => {
   
   .register-steps {
     margin-bottom: 25px;
+    
+    :deep(.el-step__icon) {
+      width: 44px;
+      height: 44px;
+      font-size: 18px;
+      background: #f0f2f5;
+      border: none;
+      
+      &.is-finish {
+        background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+        
+        .el-step__icon-inner {
+          color: #fff;
+        }
+      }
+      
+      &.is-process {
+        background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+        
+        .el-step__icon-inner {
+          color: #fff;
+        }
+      }
+    }
+    
+    :deep(.el-step__title) {
+      font-size: 13px;
+      font-weight: 500;
+      
+      &.is-process {
+        color: #1e3a5f;
+      }
+      
+      &.is-finish {
+        color: #1e3a5f;
+      }
+    }
+    
+    :deep(.el-step__line-inner) {
+      border-width: 2px;
+      
+      &.is-finish {
+        background: linear-gradient(90deg, #1e3a5f, #2d5a87);
+      }
+    }
   }
   
   .step-content {
@@ -519,6 +563,18 @@ const goLogin = () => {
         
         .el-button {
           white-space: nowrap;
+          background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+          border: none;
+          color: #fff;
+          
+          &:hover {
+            background: linear-gradient(135deg, #2d5a87 0%, #3a7ab5 100%);
+          }
+          
+          &.is-disabled {
+            background: #f0f2f5;
+            color: #999;
+          }
         }
       }
       
@@ -529,11 +585,46 @@ const goLogin = () => {
         .el-button {
           flex: 1;
           margin: 0 5px;
+          height: 44px;
+          border-radius: 8px;
+          font-size: 15px;
+          
+          &:first-child {
+            background: #f0f2f5;
+            border: none;
+            color: #666;
+            
+            &:hover {
+              background: #e8eaed;
+            }
+          }
+          
+          &:last-child {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            border: none;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+            
+            &:hover {
+              background: linear-gradient(135deg, #2d5a87 0%, #3a7ab5 100%);
+            }
+          }
         }
       }
       
       .next-btn {
         width: 100%;
+        height: 44px;
+        border-radius: 8px;
+        font-size: 15px;
+        background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+        border: none;
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+        
+        &:hover {
+          background: linear-gradient(135deg, #2d5a87 0%, #3a7ab5 100%);
+        }
       }
     }
   }
@@ -543,7 +634,7 @@ const goLogin = () => {
     margin-top: 20px;
     
     .login-link {
-      color: #409EFF;
+      color: #1e3a5f;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
