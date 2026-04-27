@@ -216,6 +216,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useStudentStore, useCourseStore } from '@/store'
+import { ElMessage } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 
 const studentStore = useStudentStore()

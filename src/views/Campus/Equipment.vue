@@ -243,6 +243,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 
 const detailVisible = ref(false)

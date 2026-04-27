@@ -138,6 +138,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { useDepartmentStore } from '@/store'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import type { Department, FormInstance, FormRules } from 'element-plus'
 
 const departmentStore = useDepartmentStore()
